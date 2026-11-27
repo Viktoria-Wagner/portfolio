@@ -1,0 +1,25 @@
+# Abhängigkeiten
+node_modules
+
+# Build-Output
+dist
+dist-ssr
+
+# Lokale Umgebungsvariablen
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editor
+*.suo
+*.sw?
+
+# Claude
+CLAUDE.md
+
+# Lokale Projektdokumentation (nicht für GitHub)
+docs/
