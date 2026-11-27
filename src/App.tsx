@@ -1,17 +1,22 @@
 import { Routes, Route } from 'react-router-dom'
 import Layout from './components/Layout'
+import Home from './pages/Home'
+import About from './pages/About'
+import Skills from './pages/Skills'
+import Projects from './pages/Projects'
+import ProjectDetail from './pages/ProjectDetail'
+import Contact from './pages/Contact'
 
 function App() {
   return (
     <Routes>
       <Route element={<Layout />}>
-        <Route path="/" element={<div>Startseite</div>} />
-        <Route path="/about" element={<div>About</div>} />
-        <Route path="/skills" element={<div>Skills</div>} />
-        <Route path="/projects" element={<div>Projekte</div>} />
-        <Route path="/projects/:slug" element={<div>Projekt Detail</div>} />
-        <Route path="/contact" element={<div>Kontakt</div>} />
-        <Route path="/impressum" element={<div>Impressum</div>} />
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/skills" element={<Skills />} />
+        <Route path="/projects" element={<Projects />} />
+        <Route path="/projects/:slug" element={<ProjectDetail />} />
+        <Route path="/contact" element={<Contact />} />
       </Route>
     </Routes>
   )
