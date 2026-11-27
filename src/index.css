@@ -2,4 +2,38 @@
 
 @theme {
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+
+  /* Waldtiefen – Hintergrundfarben */
+  --color-forest-950: #03090a;
+  --color-forest-900: #071510;
+  --color-forest-800: #0d2518;
+  --color-forest-700: #153520;
+  --color-forest-600: #1f4a2c;
+
+  /* Biolumineszenz – Akzentfarben */
+  --color-bio-teal:         #00ffc8;
+  --color-bio-teal-muted:   #00c9a0;
+  --color-bio-violet:       #c77dff;
+  --color-bio-violet-muted: #9b4dca;
+  --color-bio-gold:         #b5ff4d;
+  --color-bio-gold-muted:   #8ecf2a;
+
+  /* Text */
+  --color-text-primary: #e0f2e9;
+  --color-text-muted:   #6b9e78;
+  --color-text-dim:     #3d6b4a;
+
+  /* Oberflächen */
+  --color-surface-1: #0a1a12;
+  --color-surface-2: #111f17;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-forest-950 text-text-primary font-sans;
+  }
 }
