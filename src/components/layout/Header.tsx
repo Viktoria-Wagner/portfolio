@@ -10,6 +10,7 @@ const navItems = [
   { id: 'microhobbies', label: 'Micro Hobbies' },
   { id: 'projekte', label: 'Projekte' },
   { id: 'skills', label: 'Skills' },
+  { id: 'ausbildung', label: 'Ausbildung' },
   { id: 'kontakt', label: 'Kontakt' },
 ]
 

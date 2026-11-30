@@ -33,7 +33,7 @@ export function Contact() {
       <div className="wrap relative">
         <RotatingSeal className="absolute right-[clamp(1rem,4vw,3rem)] top-0 hidden size-44 lg:block" />
         <p className="eyebrow flex items-center gap-3">
-          <span className="text-ember">06</span> Kontakt
+          <span className="text-ember">07</span> Kontakt
         </p>
         <RevealText
           as="h2"
