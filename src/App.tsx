@@ -1,17 +1,26 @@
-import { Routes, Route } from 'react-router-dom'
+import { BrowserRouter, Route, Routes } from 'react-router'
+import { SiteLayout } from './components/layout/SiteLayout'
+import { MotionProvider } from './hooks/motion'
+import { SmoothScrollProvider } from './hooks/smoothScroll'
+import { Home } from './pages/Home'
+import { MicroHobbiesCase } from './pages/MicroHobbiesCase'
+import { NotFound } from './pages/NotFound'
 
-function App() {
+/** Routes and app-wide providers (motion preferences, smooth scrolling). */
+export function App() {
   return (
-    <Routes>
-      <Route path="/" element={<div>Startseite</div>} />
-      <Route path="/about" element={<div>About</div>} />
-      <Route path="/skills" element={<div>Skills</div>} />
-      <Route path="/projects" element={<div>Projekte</div>} />
-      <Route path="/projects/:slug" element={<div>Projekt Detail</div>} />
-      <Route path="/contact" element={<div>Kontakt</div>} />
-      <Route path="/impressum" element={<div>Impressum</div>} />
-    </Routes>
+    <MotionProvider>
+      <SmoothScrollProvider>
+        <BrowserRouter>
+          <Routes>
+            <Route element={<SiteLayout />}>
+              <Route index element={<Home />} />
+              <Route path="projekte/microhobbies" element={<MicroHobbiesCase />} />
+              <Route path="*" element={<NotFound />} />
+            </Route>
+          </Routes>
+        </BrowserRouter>
+      </SmoothScrollProvider>
+    </MotionProvider>
   )
 }
-
-export default App
