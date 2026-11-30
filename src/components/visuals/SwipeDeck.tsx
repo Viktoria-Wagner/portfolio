@@ -12,16 +12,18 @@ interface HobbyCard {
   time: string
   difficulty: Difficulty
   description: string
+  /** Shown like the "Materialien" list on the back of the real card. */
+  materials: string[]
 }
 
 // Illustrative cards in the style of the app. The real hobby catalogue lives
 // in Firestore and is not part of this repository.
 const cards: HobbyCard[] = [
-  { emoji: '🎨', title: 'Aquarell-Postkarte', time: '30 min', difficulty: 'Leicht', description: 'Eine kleine Landschaft im Postkartenformat malen.' },
-  { emoji: '📷', title: 'Fotowalk ums Haus', time: '45 min', difficulty: 'Mittel', description: 'Zehn Fotos von Dingen, an denen du sonst vorbeiläufst.' },
-  { emoji: '🌱', title: 'Kräuter ziehen', time: '20 min', difficulty: 'Leicht', description: 'Basilikum und Kresse auf der Fensterbank aussäen.' },
-  { emoji: '🧩', title: 'Zauberwürfel lösen', time: '60 min', difficulty: 'Schwer', description: 'Die Anfängermethode lernen, Schicht für Schicht.' },
-  { emoji: '✍️', title: 'Handlettering', time: '25 min', difficulty: 'Mittel', description: 'Ein Zitat in drei verschiedenen Schriftstilen setzen.' },
+  { emoji: '🎨', title: 'Aquarell-Postkarte', time: '30 min', difficulty: 'Leicht', description: 'Eine kleine Landschaft im Postkartenformat malen.', materials: ['Aquarellfarben', 'Pinsel', 'Postkarte'] },
+  { emoji: '📷', title: 'Fotowalk ums Haus', time: '45 min', difficulty: 'Mittel', description: 'Zehn Fotos von Dingen, an denen du sonst vorbeiläufst.', materials: ['Smartphone', 'Neugier'] },
+  { emoji: '🌱', title: 'Kräuter ziehen', time: '20 min', difficulty: 'Leicht', description: 'Basilikum und Kresse auf der Fensterbank aussäen.', materials: ['Samen', 'Erde', 'Topf'] },
+  { emoji: '🧩', title: 'Zauberwürfel lösen', time: '60 min', difficulty: 'Schwer', description: 'Die Anfängermethode lernen, Schicht für Schicht.', materials: ['Zauberwürfel', 'Geduld'] },
+  { emoji: '✍️', title: 'Handlettering', time: '25 min', difficulty: 'Mittel', description: 'Ein Zitat in drei verschiedenen Schriftstilen setzen.', materials: ['Brush Pen', 'Papier'] },
 ]
 
 // Text colours stay dark enough on their tinted chips for 4.5:1 contrast.
@@ -110,6 +112,16 @@ function CardFace({ card }: { card: HobbyCard }) {
         <span className={`rounded-full px-2 py-0.5 ${difficultyStyle[card.difficulty]}`}>ϟ {card.difficulty}</span>
       </div>
       <p className="mt-3 text-[11px] leading-snug text-[#5b4d42]">{card.description}</p>
+      <div className="mt-5 w-full border-t border-[#2d2621]/10 pt-4">
+        <p className="text-[9px] font-semibold uppercase tracking-[0.15em] text-[#7c6a5c]">Materialien</p>
+        <ul className="mt-2 flex flex-wrap justify-center gap-1.5">
+          {card.materials.map((material) => (
+            <li key={material} className="rounded-full bg-[#ffead1] px-2 py-0.5 text-[10px] text-[#5b4d42]">
+              {material}
+            </li>
+          ))}
+        </ul>
+      </div>
       <p className="mt-auto pb-1 text-[10px] text-[#7c6a5c]">Tippe für Details</p>
     </div>
   )
