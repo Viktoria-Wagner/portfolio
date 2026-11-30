@@ -92,6 +92,58 @@
   to { transform: translateY(200%); }
 }
 
+/* Idle motion for logos. All three stop when the visitor pauses animations
+   (MotionProvider sets data-motion="paused" on <html>) or prefers reduced motion. */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes shine {
+  0% { transform: translateX(-120%) skewX(-20deg); }
+  60%, 100% { transform: translateX(220%) skewX(-20deg); }
+}
+
+.float {
+  animation: float 4.2s ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+.orbit {
+  animation: spin var(--duration, 60s) linear infinite;
+}
+
+.orbit-reverse {
+  animation: spin var(--duration, 60s) linear infinite reverse;
+}
+
+.shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.22), transparent);
+  animation: shine 4.5s ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+  pointer-events: none;
+}
+
+[data-motion="paused"] .float,
+[data-motion="paused"] .orbit,
+[data-motion="paused"] .orbit-reverse,
+[data-motion="paused"] .shine::after {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

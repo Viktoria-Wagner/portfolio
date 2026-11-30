@@ -1,4 +1,4 @@
-import { createContext, useContext, useMemo, useState, type ReactNode } from 'react'
+import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { MotionConfig, useReducedMotion } from 'framer-motion'
 
 interface MotionState {
@@ -23,6 +23,11 @@ const MotionContext = createContext<MotionState | null>(null)
 export function MotionProvider({ children }: { children: ReactNode }) {
   const reduced = useReducedMotion() ?? false
   const [userPaused, setUserPaused] = useState(false)
+
+  // Lets pure-CSS loops (logo float, orbit, shine) pause as well.
+  useEffect(() => {
+    document.documentElement.dataset.motion = reduced || userPaused ? 'paused' : 'running'
+  }, [reduced, userPaused])
 
   const value = useMemo<MotionState>(
     () => ({

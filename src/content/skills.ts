@@ -6,12 +6,12 @@ import {
   siFirebase,
   siFlutter,
   siGit,
+  siGithub,
   siH2database,
   siIntellijidea,
   siJunit5,
   siMariadb,
   siNumpy,
-  siOpenjdk,
   siPycharm,
   siPython,
   siScikitlearn,
@@ -20,65 +20,127 @@ import {
   siUnity,
   type SimpleIcon,
 } from 'simple-icons'
+import assemblerLogo from '../assets/icons/assembler.svg'
+import javaLogo from '../assets/icons/java.svg'
+import sqlLogo from '../assets/icons/sql.svg'
 
 /** How confident the self-assessment is; mirrors the wording of the CV. */
 export type SkillLevel = 'fortgeschritten' | 'sicher' | 'Grundkenntnisse'
 
-export interface Skill {
+/** Number of filled segments in the level meter (out of 3). */
+export const levelSteps: Record<SkillLevel, number> = {
+  Grundkenntnisse: 1,
+  sicher: 2,
+  fortgeschritten: 3,
+}
+
+/** A logo is either a simple-icons glyph or a bundled multi-colour SVG file. */
+export type Logo = { kind: 'glyph'; icon: SimpleIcon } | { kind: 'file'; src: string }
+
+export interface Language {
   name: string
   level: SkillLevel
-  /** Official brand icon, if one exists. Concepts (e.g. patterns) have none. */
-  icon?: SimpleIcon
+  logo: Logo
+  /** Where it was learned (modules or project). */
+  learnedIn: string
+  /** What I can do with it, in a few words. */
+  uses: string
 }
 
-export interface SkillGroup {
-  title: string
-  skills: Skill[]
-}
-
-export const skillGroups: SkillGroup[] = [
+export const languages: Language[] = [
   {
-    title: 'Sprachen',
-    skills: [
-      { name: 'Dart', level: 'fortgeschritten', icon: siDart },
-      { name: 'Java', level: 'sicher', icon: siOpenjdk },
-      { name: 'C', level: 'Grundkenntnisse', icon: siC },
-      { name: 'Python', level: 'Grundkenntnisse', icon: siPython },
-      { name: 'Assembler', level: 'Grundkenntnisse' },
-    ],
+    name: 'Java',
+    level: 'sicher',
+    logo: { kind: 'file', src: javaLogo },
+    learnedIn: 'Programmiermethodik I + II, Software Engineering, Betriebssysteme',
+    uses: 'Entwurfsmuster, Generics, Nebenläufigkeit, JUnit-Tests, JavaFX und Spring Boot',
   },
   {
+    name: 'Dart',
+    level: 'fortgeschritten',
+    logo: { kind: 'glyph', icon: siDart },
+    learnedIn: 'Eigenprojekt Micro Hobbies',
+    uses: 'Flutter-Apps mit Provider, async/await, Streams und Clean Architecture',
+  },
+  {
+    name: 'SQL',
+    level: 'sicher',
+    logo: { kind: 'file', src: sqlLogo },
+    learnedIn: 'Datenbanken',
+    uses: 'Modellierung in 3. Normalform, Joins, Subqueries, Views, Constraints, Transaktionen',
+  },
+  {
+    name: 'Python',
+    level: 'Grundkenntnisse',
+    logo: { kind: 'glyph', icon: siPython },
+    learnedIn: 'Data Science, Datenbanken',
+    uses: 'NumPy, scikit-learn, Matplotlib und Datenbank-Anbindung',
+  },
+  {
+    name: 'C',
+    level: 'Grundkenntnisse',
+    logo: { kind: 'glyph', icon: siC },
+    learnedIn: 'Rechnerstrukturen und maschinennahe Programmierung',
+    uses: 'Zeiger, Speicher und hardwarenahe Abläufe',
+  },
+  {
+    name: 'Assembler',
+    level: 'Grundkenntnisse',
+    logo: { kind: 'file', src: assemblerLogo },
+    learnedIn: 'Rechnerstrukturen und maschinennahe Programmierung',
+    uses: 'Register, Befehlssatz und Debugging in Keil µVision',
+  },
+]
+
+export interface Tool {
+  name: string
+  logo: Logo
+}
+
+export interface ToolGroup {
+  title: string
+  tools: Tool[]
+}
+
+const glyph = (icon: SimpleIcon): Logo => ({ kind: 'glyph', icon })
+
+export const toolGroups: ToolGroup[] = [
+  {
     title: 'Frameworks',
-    skills: [
-      { name: 'Flutter', level: 'fortgeschritten', icon: siFlutter },
-      { name: 'Spring Boot', level: 'sicher', icon: siSpringboot },
-      { name: 'JavaFX', level: 'sicher' },
-      { name: 'JUnit', level: 'sicher', icon: siJunit5 },
+    tools: [
+      { name: 'Flutter', logo: glyph(siFlutter) },
+      { name: 'Spring Boot', logo: glyph(siSpringboot) },
+      { name: 'JUnit', logo: glyph(siJunit5) },
     ],
   },
   {
     title: 'Daten & Cloud',
-    skills: [
-      { name: 'Firebase', level: 'sicher', icon: siFirebase },
-      { name: 'MariaDB / SQL', level: 'sicher', icon: siMariadb },
-      { name: 'H2', level: 'sicher', icon: siH2database },
-      { name: 'scikit-learn', level: 'Grundkenntnisse', icon: siScikitlearn },
-      { name: 'NumPy', level: 'Grundkenntnisse', icon: siNumpy },
+    tools: [
+      { name: 'Firebase', logo: glyph(siFirebase) },
+      { name: 'MariaDB', logo: glyph(siMariadb) },
+      { name: 'H2', logo: glyph(siH2database) },
+      { name: 'scikit-learn', logo: glyph(siScikitlearn) },
+      { name: 'NumPy', logo: glyph(siNumpy) },
     ],
   },
   {
     title: 'Werkzeuge',
-    skills: [
-      { name: 'Git', level: 'sicher', icon: siGit },
-      { name: 'IntelliJ IDEA', level: 'sicher', icon: siIntellijidea },
-      { name: 'Android Studio', level: 'sicher', icon: siAndroidstudio },
-      { name: 'DataGrip', level: 'sicher', icon: siDatagrip },
-      { name: 'PyCharm', level: 'sicher', icon: siPycharm },
-      { name: 'Unity', level: 'Grundkenntnisse', icon: siUnity },
-      { name: 'Ubuntu', level: 'sicher', icon: siUbuntu },
+    tools: [
+      { name: 'Git', logo: glyph(siGit) },
+      { name: 'GitHub', logo: glyph(siGithub) },
+      { name: 'IntelliJ IDEA', logo: glyph(siIntellijidea) },
+      { name: 'Android Studio', logo: glyph(siAndroidstudio) },
+      { name: 'DataGrip', logo: glyph(siDatagrip) },
+      { name: 'PyCharm', logo: glyph(siPycharm) },
+      { name: 'Unity', logo: glyph(siUnity) },
+      { name: 'Ubuntu', logo: glyph(siUbuntu) },
     ],
   },
 ]
+
+/** Logos shown on the orbit: languages inside, frameworks and tools outside. */
+export const orbitInner: Logo[] = languages.map((language) => language.logo)
+export const orbitOuter: Logo[] = [siFlutter, siSpringboot, siFirebase, siMariadb, siGit, siIntellijidea, siAndroidstudio, siUbuntu].map(glyph)
 
 /** Architecture and process knowledge – shown as text, these have no logos. */
 export const practices: string[] = [
@@ -88,7 +150,7 @@ export const practices: string[] = [
   'Entwurfsmuster',
   'REST-APIs',
   'Nebenläufigkeit',
-  'Teststufen & TDD-Grundlagen',
+  'Teststufen',
   'Agile Vorgehensmodelle',
   'Relationale Modellierung',
   'Statistik & Klassifikation',
