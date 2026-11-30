@@ -8,7 +8,7 @@ Persönliches Bewerbungs-Portfolio: Werdegang, das Hauptprojekt **Micro Hobbies*
 |---|---|
 | Framework | React 18, TypeScript, Vite 7 |
 | Styling | Tailwind CSS v4 |
-| Animation | Framer Motion, Lenis (weiches Scrollen), three.js mit React Three Fiber (3D-Hero) |
+| Animation | Framer Motion, Lenis (weiches Scrollen), CSS-Animationen |
 | Routing | React Router 7 |
 | Tests / Lint | Vitest, ESLint (inkl. jsx-a11y) |
 | Schriften | Instrument Serif, Inter, JetBrains Mono – lokal über Fontsource |
@@ -42,7 +42,7 @@ src/
 ## Entscheidungen
 
 - **Echte Logik statt Fake-Animation.** Der MiniShop24-Import (mit den Originaldaten) und der Zeicheneditor mit Observer-Pattern laufen als getesteter TypeScript-Code; die Demos zeigen das echte Ergebnis.
-- **3D nur im Hero.** Die WebGL-Szene (three.js über React Three Fiber) wird als eigener Chunk nachgeladen, rendert bei Pause oder reduzierter Bewegung nicht weiter und fällt ohne WebGL auf ein stilles Leuchten zurück.
+- **3D ohne WebGL.** Tiefe entsteht über CSS-3D (Buchstaben, Neigung, Rotation) und einen leichten Lichtring. Eine frühere WebGL-Szene wurde zugunsten flüssiger Performance entfernt.
 - **Barrierefreiheit (WCAG 2.2 AA).** Semantische Abschnitte mit Überschriften, Skip-Link, sichtbarer Fokus, Tastaturbedienung, Kontraste ≥ 4,5:1. `prefers-reduced-motion` schaltet Animationen und Smooth Scroll ab; zusätzlich gibt es im Header einen Schalter „Animationen pausieren“ (WCAG 2.2.2).
 - **Datenschutz.** Keine Cookies, kein Local Storage, kein Tracking, keine externen Requests (Schriften und Icons sind gebündelt). Persönliche Daten sind auf Name, Stadt, E-Mail und GitHub beschränkt.
 

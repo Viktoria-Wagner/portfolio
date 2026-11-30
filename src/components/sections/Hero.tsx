@@ -1,29 +1,26 @@
 import { motion, useScroll, useTransform } from 'framer-motion'
-import { lazy, Suspense, useRef } from 'react'
+import { useRef } from 'react'
 import { profile } from '../../content/profile'
 import { useMotion } from '../../hooks/motion'
 import { useTilt } from '../../hooks/useTilt'
 import { ActionLink } from '../ui/ActionLink'
 import { RevealText } from '../ui/RevealText'
 import { SplitLetters } from '../ui/SplitLetters'
+import { PhoneHalo } from '../visuals/PhoneHalo'
 import { SwipeDeck } from '../visuals/SwipeDeck'
-
-// three.js is large – load the scene in its own chunk after the first paint.
-const HeroScene = lazy(() => import('../visuals/HeroScene'))
 
 /** Delay so the hero starts while the intro curtain lifts. */
 const ENTER = 1.05
 
 /**
- * First screen of the 3D variant: a WebGL particle sphere behind the text,
- * the live swipe deck tilting with the pointer. Enters once on load.
+ * First screen: name in 3D letters, a light ring and stack badges around the
+ * live swipe deck, which tilts with the pointer. Enters once on load.
  */
 export function Hero() {
   const ref = useRef<HTMLElement>(null)
   const { reduced, paused } = useMotion()
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
-  // The scene drifts and the phone sinks slightly as the hero leaves the screen.
-  const glowY = useTransform(scrollYProgress, [0, 1], ['0%', '30%'])
+  // The phone sinks slightly as the hero leaves the screen.
   const phoneY = useTransform(scrollYProgress, [0, 1], [0, 120])
   // Leaving the hero, the name drifts apart and fades like an end credit.
   const nameSpacing = useTransform(scrollYProgress, [0, 0.8], ['-0.02em', '0.18em'])
@@ -33,11 +30,7 @@ export function Hero() {
 
   return (
     <section ref={ref} aria-labelledby="hero-title" className="relative flex min-h-svh items-center overflow-hidden pb-16 pt-28">
-      <motion.div className="absolute inset-0" style={{ y: glowY }}>
-        <Suspense fallback={null}>
-          <HeroScene />
-        </Suspense>
-      </motion.div>
+      <div aria-hidden="true" className="pointer-events-none absolute -left-40 top-1/4 h-[34rem] w-[34rem] rounded-full bg-ember/10 blur-[140px]" />
 
       <div className="wrap relative grid items-center gap-16 lg:grid-cols-12">
         <div className="lg:col-span-7">
@@ -91,8 +84,10 @@ export function Hero() {
           </motion.div>
         </div>
 
-        <motion.div className="lg:col-span-5 [perspective:1200px]" style={{ y: phoneY }}>
+        <motion.div className="relative lg:col-span-5 [perspective:1200px]" style={{ y: phoneY }}>
+          <PhoneHalo />
           <motion.div
+            className="relative"
             style={{ rotateX: tilt.rotateX, rotateY: tilt.rotateY }}
             onPointerMove={tilt.onPointerMove}
             onPointerLeave={tilt.onPointerLeave}
