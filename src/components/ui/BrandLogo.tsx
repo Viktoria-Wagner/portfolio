@@ -12,6 +12,13 @@ interface BrandLogoProps {
  * Decorative – the name is always written next to it.
  */
 export function BrandLogo({ logo, className }: BrandLogoProps) {
+  if (logo.kind === 'text') {
+    return (
+      <span aria-hidden="true" className={cn('grid place-items-center rounded-md bg-paper/10 font-mono text-[9px] font-bold leading-none text-paper', className)}>
+        {logo.text}
+      </span>
+    )
+  }
   if (logo.kind === 'glyph') {
     return (
       <svg aria-hidden="true" viewBox="0 0 24 24" className={className} fill={iconColor(logo.icon)}>

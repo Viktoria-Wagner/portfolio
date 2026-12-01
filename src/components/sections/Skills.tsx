@@ -23,7 +23,7 @@ export function Skills() {
           label="Skills aus dem Studium"
           titleId="skills-title"
           title={['Sprachen,', 'die ich spreche.']}
-          lead="Was ich an der HAW Hamburg und in eigenen Projekten gelernt habe. Am sichersten bin ich in Dart und Java, die Einstufung ist ehrlich gemeint."
+          lead="Was ich an der HAW Hamburg und in eigenen Projekten gelernt habe. Am sichersten bin ich in Dart und Java."
         />
 
         <div className="grid items-center gap-16 lg:grid-cols-12">
@@ -49,7 +49,10 @@ export function Skills() {
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.7, delay: g * 0.1, ease }}
             >
-              <h4 className="font-semibold">{group.title}</h4>
+              <h4 className="flex items-center gap-2 font-semibold">
+                {group.title}
+                {group.note && <span className="rounded-full bg-ember/15 px-2 py-0.5 text-[10px] font-semibold text-ember">{group.note}</span>}
+              </h4>
               <ul className="mt-5 flex flex-wrap gap-3">
                 {group.tools.map((tool, t) => (
                   <li
