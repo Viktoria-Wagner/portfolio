@@ -1,52 +1,39 @@
-import { createContext, useCallback, useContext, useEffect, useRef, type ReactNode } from 'react'
-import Lenis from 'lenis'
+import { createContext, useCallback, useContext, type ReactNode } from 'react'
 import { useMotion } from './motion'
 
 type ScrollTo = (target: string | number) => void
 
 const ScrollContext = createContext<ScrollTo | null>(null)
 
+/** Height of the fixed header, so anchored sections are not hidden under it. */
+const HEADER_OFFSET = 72
+
 /**
- * Smooth, inertia-based scrolling via Lenis.
+ * Smooth scrolling to anchors with the browser's native scrolling.
  *
- * Lenis drives the native scroll position, so keyboard scrolling, find-in-page
- * and framer-motion's `useScroll` keep working. It is switched off entirely
- * when the visitor prefers reduced motion.
+ * A JavaScript scroll library caused flickering with touchpads, so wheel and
+ * touchpad scrolling stay fully native; only jumps to sections are animated
+ * (instantly under reduced motion).
  */
 export function SmoothScrollProvider({ children }: { children: ReactNode }) {
   const { reduced } = useMotion()
-  const lenisRef = useRef<Lenis | null>(null)
 
-  useEffect(() => {
-    if (reduced) return
-    const lenis = new Lenis({ duration: 1.15, smoothWheel: true })
-    lenisRef.current = lenis
-    let frame = requestAnimationFrame(function loop(time) {
-      lenis.raf(time)
-      frame = requestAnimationFrame(loop)
-    })
-    return () => {
-      cancelAnimationFrame(frame)
-      lenis.destroy()
-      lenisRef.current = null
-    }
-  }, [reduced])
-
-  const scrollTo = useCallback<ScrollTo>((target) => {
-    const element = typeof target === 'string' ? document.querySelector<HTMLElement>(target) : null
-    if (lenisRef.current) {
-      lenisRef.current.scrollTo(element ?? (typeof target === 'number' ? target : 0), { offset: element ? -72 : 0 })
-    } else if (element) {
-      element.scrollIntoView()
-    } else {
-      window.scrollTo(0, typeof target === 'number' ? target : 0)
-    }
-    // Move keyboard focus with the view so screen readers continue there (WCAG 2.4.3).
-    if (element) {
+  const scrollTo = useCallback<ScrollTo>(
+    (target) => {
+      const behavior: ScrollBehavior = reduced ? 'auto' : 'smooth'
+      if (typeof target === 'number') {
+        window.scrollTo({ top: target, behavior })
+        return
+      }
+      const element = document.querySelector<HTMLElement>(target)
+      if (!element) return
+      window.scrollTo({ top: element.getBoundingClientRect().top + window.scrollY - HEADER_OFFSET, behavior })
+      // Move keyboard focus with the view so screen readers continue there (WCAG 2.4.3).
       element.setAttribute('tabindex', '-1')
       element.focus({ preventScroll: true })
-    }
-  }, [])
+    },
+    [reduced],
+  )
 
   return <ScrollContext.Provider value={scrollTo}>{children}</ScrollContext.Provider>
 }
