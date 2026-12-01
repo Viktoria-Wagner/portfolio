@@ -5,6 +5,7 @@ import { useMotion } from '../../hooks/motion'
 import { useMediaQuery } from '../../hooks/useMediaQuery'
 import { cn } from '../../lib/cn'
 import { SectionHeader } from '../ui/SectionHeader'
+import { ModuleGrid } from '../visuals/ModuleGrid'
 
 const title = ['Vom Büro', 'in die Informatik.']
 const lead =
@@ -95,6 +96,9 @@ function PinnedStory() {
           </div>
         </div>
       </div>
+      <div className="wrap pb-12">
+        <ModuleGrid />
+      </div>
     </section>
   )
 }
@@ -116,6 +120,7 @@ function StackedStory() {
             </li>
           ))}
         </ol>
+        <ModuleGrid />
       </div>
     </section>
   )

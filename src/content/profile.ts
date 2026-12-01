@@ -44,7 +44,7 @@ export const chapters: Chapter[] = [
       'Auftragsbearbeitung, Fakturierung, Reklamationen, Kundenkommunikation. Und jeden Tag Unternehmenssoftware, die mehr bremst als hilft: verschachtelte Oberflächen, fehlende Funktionen, Daten in Excel statt in einer Datenbank.',
       'Dort ist die Entscheidung gefallen: Ich will diese Software nicht nur benutzen, sondern selbst bauen.',
     ],
-    facts: ['Ausbildung um ein Jahr verkürzt', 'Abschlussprüfung 92 / 100 Punkte', 'Zweitbeste Absolventin des Jahrgangs (HWK)'],
+    facts: ['Ausbildung um ein Jahr verkürzt', 'Abschlussprüfung 92 / 100 Punkte', 'Zweitbeste Absolventin des Jahrgangs in Mecklenburg-Vorpommern'],
   },
   {
     year: '2023',
@@ -52,7 +52,7 @@ export const chapters: Chapter[] = [
     title: 'Wirtschaftsinformatik',
     place: 'Europäische Fernhochschule Hamburg',
     text: [
-      'Umzug nach Hamburg und der erste Schritt in die Informatik. Schnell war klar: Mich reizt weniger die Verwaltung von Systemen als das Programmieren selbst.',
+      'Der erste Schritt in die Informatik, als Fernstudium. Im Laufe des Studiums folgte der Umzug nach Hamburg. Schnell war klar: Mich reizt weniger die Verwaltung von Systemen als das Programmieren selbst.',
       'Also der bewusste Wechsel an die HAW, zur Angewandten Informatik.',
     ],
     facts: ['Fachhochschulreife 1,8', 'Studienwechsel mit klarem Ziel'],
@@ -63,9 +63,62 @@ export const chapters: Chapter[] = [
     title: 'Angewandte Informatik (B.Sc.)',
     place: 'HAW Hamburg',
     text: [
-      'Programmiermethodik, Software Engineering, Algorithmen und Datenstrukturen, Betriebssysteme, Datenbanken und Data Science. Dazu eigene Projekte wie Micro Hobbies.',
+      'Von Diskreter Mathematik bis Data Science: 17 Module habe ich bereits abgeschlossen, die meisten mit Praktikum. Dazu eigene Projekte wie Micro Hobbies und dieses Portfolio.',
       'Nebenbei Tutorin in der Orientierungseinheit für Erstsemester.',
     ],
     facts: ['4. Fachsemester', '99 von 180 CP', 'Tutorin in der Orientierungseinheit'],
+  },
+]
+
+/** Grade band shown on a module chip. Only top results are highlighted. */
+export type ModuleNote = 'sehr gut' | 'ausgezeichnet'
+
+export interface StudyModule {
+  name: string
+  /** Optional highlight for very good results (13+ of 15 points). */
+  note?: ModuleNote
+}
+
+export interface ModuleArea {
+  area: string
+  modules: StudyModule[]
+}
+
+/** Passed modules from the HAW transcript (as of 10/2026), grouped by area. */
+export const passedModules: ModuleArea[] = [
+  {
+    area: 'Programmierung & Software Engineering',
+    modules: [
+      { name: 'Programmiermethodik I', note: 'sehr gut' },
+      { name: 'Programmiermethodik II', note: 'sehr gut' },
+      { name: 'Programmiertechnik', note: 'sehr gut' },
+      { name: 'Software Engineering I' },
+      { name: 'Algorithmen und Datenstrukturen' },
+    ],
+  },
+  {
+    area: 'Daten',
+    modules: [
+      { name: 'Data Science', note: 'sehr gut' },
+      { name: 'Datenkompetenz', note: 'ausgezeichnet' },
+      { name: 'Datenbanken' },
+    ],
+  },
+  {
+    area: 'Systeme',
+    modules: [{ name: 'Rechnerstrukturen und maschinennahe Programmierung' }, { name: 'Betriebssysteme' }, { name: 'Grundlagen der Informatik' }],
+  },
+  {
+    area: 'Theorie & Mathematik',
+    modules: [
+      { name: 'Diskrete Mathematik' },
+      { name: 'Logik und Berechenbarkeit' },
+      { name: 'Automatentheorie und Formale Sprachen' },
+      { name: 'Graphentheoretische Konzepte und Algorithmen' },
+    ],
+  },
+  {
+    area: 'Wirtschaft & Methodik',
+    modules: [{ name: 'Betriebswirtschaftslehre' }, { name: 'Wissenschaftliches Arbeiten' }],
   },
 ]
