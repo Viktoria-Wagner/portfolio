@@ -5,6 +5,7 @@ import { profile } from '../../content/profile'
 import { ActionLink } from '../ui/ActionLink'
 import { RevealText } from '../ui/RevealText'
 import { RotatingSeal } from '../visuals/RotatingSeal'
+import linkedinLogo from '../../assets/icons/linkedin.svg'
 
 type CopyState = 'idle' | 'copied' | 'failed'
 
@@ -33,7 +34,7 @@ export function Contact() {
       <div className="wrap relative">
         <RotatingSeal className="absolute right-[clamp(1rem,4vw,3rem)] top-0 hidden size-44 lg:block" />
         <p className="eyebrow flex items-center gap-3">
-          <span className="text-ember">07</span> Kontakt
+          <span className="text-ember">08</span> Kontakt
         </p>
         <RevealText
           as="h2"
@@ -69,6 +70,10 @@ export function Contact() {
               <path d={siGithub.path} />
             </svg>
             GitHub ansehen
+          </ActionLink>
+          <ActionLink href={profile.linkedin} variant="ghost">
+            <img src={linkedinLogo} alt="" aria-hidden="true" className="size-4" />
+            LinkedIn ansehen
           </ActionLink>
           <p role="status" className="text-sm text-moss sm:ml-2">
             {copy === 'copied' && 'Adresse kopiert.'}

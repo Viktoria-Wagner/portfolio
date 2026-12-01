@@ -11,6 +11,7 @@ export const profile = {
   email: 'viktoria.wagner03@web.de',
   github: 'https://github.com/Viktoria-Wagner',
   githubHandle: 'Viktoria-Wagner',
+  linkedin: 'https://www.linkedin.com/in/viktoria-barbara-wagner-3040422ba/',
   study: {
     degree: 'Angewandte Informatik (B.Sc.)',
     school: 'HAW Hamburg',
