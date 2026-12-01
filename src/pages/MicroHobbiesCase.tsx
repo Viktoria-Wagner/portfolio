@@ -196,7 +196,7 @@ export function MicroHobbiesCase() {
             ))}
           </ul>
           <div className="mt-16 flex flex-col gap-3 sm:flex-row">
-            <ActionLink href="/#projekte">Weitere Projekte ansehen</ActionLink>
+            <ActionLink href="/#portfolio">Weiteres Projekt ansehen</ActionLink>
             <ActionLink href="/#kontakt" variant="ghost">
               Kontakt aufnehmen
             </ActionLink>

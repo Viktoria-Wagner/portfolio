@@ -1,7 +1,7 @@
 import { Beyond } from '../components/sections/Beyond'
 import { Contact } from '../components/sections/Contact'
 import { Hero } from '../components/sections/Hero'
-import { MoreProjects } from '../components/sections/MoreProjects'
+import { PortfolioProject } from '../components/sections/PortfolioProject'
 import { Showcase } from '../components/sections/Showcase'
 import { Skills } from '../components/sections/Skills'
 import { Story } from '../components/sections/Story'
@@ -14,7 +14,7 @@ export function Home() {
       <Hero />
       <Story />
       <Showcase />
-      <MoreProjects />
+      <PortfolioProject />
       <Skills />
       <Training />
       <Beyond />

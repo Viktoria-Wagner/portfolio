@@ -8,7 +8,7 @@ import { cn } from '../../lib/cn'
 const navItems = [
   { id: 'werdegang', label: 'Werdegang' },
   { id: 'microhobbies', label: 'Micro Hobbies' },
-  { id: 'projekte', label: 'Projekte' },
+  { id: 'portfolio', label: 'Portfolio' },
   { id: 'skills', label: 'Skills' },
   { id: 'ausbildung', label: 'Ausbildung' },
   { id: 'kontakt', label: 'Kontakt' },

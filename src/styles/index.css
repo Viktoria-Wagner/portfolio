@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@import "lenis/dist/lenis.css";
 
 /*
  * Design tokens – "Nachtfilm".
@@ -108,6 +107,15 @@
   60%, 100% { transform: translateX(220%) skewX(-20deg); }
 }
 
+@keyframes float-up {
+  to { transform: translateY(-50%); }
+}
+
+/* The miniature page in the portfolio card scrolls itself, seamlessly. */
+.float-up {
+  animation: float-up 28s linear infinite;
+}
+
 .float {
   animation: float 4.2s ease-in-out infinite;
   animation-delay: var(--delay, 0s);
@@ -138,6 +146,7 @@
 }
 
 [data-motion="paused"] .float,
+[data-motion="paused"] .float-up,
 [data-motion="paused"] .orbit,
 [data-motion="paused"] .orbit-reverse,
 [data-motion="paused"] .shine::after {
