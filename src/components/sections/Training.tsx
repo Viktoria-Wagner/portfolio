@@ -19,7 +19,7 @@ export function Training() {
       <div aria-hidden="true" className="pointer-events-none absolute -right-40 top-40 h-[32rem] w-[32rem] rounded-full bg-sky/10 blur-[150px]" />
       <div className="wrap relative">
         <SectionHeader
-          index="05"
+          index="06"
           label="Skills aus der Ausbildung"
           titleId="ausbildung-title"
           title={['Kaufmännisch gelernt,', 'in der IT gefragt.']}

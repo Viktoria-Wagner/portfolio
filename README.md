@@ -1,6 +1,6 @@
 # Portfolio – Viktoria Wagner
 
-Persönliches Bewerbungs-Portfolio: Werdegang, das Hauptprojekt **Micro Hobbies** (Flutter-App), dieses Portfolio als Projekt sowie Skills aus Studium und Ausbildung.
+Persönliches Bewerbungs-Portfolio: Werdegang, das Hauptprojekt **Micro Hobbies** (Flutter-App), dieses Portfolio als Projekt, Studienprojekte mit Live-Demos sowie Skills aus Studium und Ausbildung.
 
 ## Tech-Stack
 
@@ -21,7 +21,7 @@ npm install       # Abhängigkeiten installieren
 npm run dev       # Entwicklungsserver auf http://localhost:5173
 npm run build     # Typprüfung und Produktions-Build nach dist/
 npm run lint      # ESLint
-npm test          # Unit-Tests (Inhalte, Skills, Module)
+npm test          # Unit-Tests (Inhalte, Import-Logik, Observer, Zeichenmodell)
 ```
 
 ## Struktur
@@ -29,7 +29,7 @@ npm test          # Unit-Tests (Inhalte, Skills, Module)
 ```
 src/
   content/      Texte und Daten (Profil, Werdegang, Projekte, Skills) – hier wird Inhalt gepflegt
-  lib/          kleine Hilfsfunktionen ohne UI
+  lib/          reine Logik ohne UI: CSV-Import, Observer, Zeichenmodell (+ Tests)
   hooks/        Bewegungs-Einstellungen, Smooth Scroll, Intervalle, Media Queries
   components/
     layout/     Header, Footer, Seitenrahmen mit Intro und Scroll-Fortschritt

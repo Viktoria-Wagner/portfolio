@@ -32,7 +32,7 @@ export function Beyond() {
   return (
     <section id="mehr" aria-labelledby="mehr-title" className="py-28 md:py-36">
       <div className="wrap">
-        <SectionHeader index="06" label="Mehr als Code" titleId="mehr-title" title={['Was ich', 'mitbringe.']} />
+        <SectionHeader index="07" label="Mehr als Code" titleId="mehr-title" title={['Was ich', 'mitbringe.']} />
         <ScrollLitStatement />
         <ul className="mt-20 grid gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-2">
           {items.map((item) => (

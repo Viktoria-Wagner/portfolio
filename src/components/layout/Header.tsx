@@ -9,6 +9,7 @@ const navItems = [
   { id: 'werdegang', label: 'Werdegang' },
   { id: 'microhobbies', label: 'Micro Hobbies' },
   { id: 'portfolio', label: 'Portfolio' },
+  { id: 'projekte', label: 'Projekte' },
   { id: 'skills', label: 'Skills' },
   { id: 'ausbildung', label: 'Ausbildung' },
   { id: 'kontakt', label: 'Kontakt' },

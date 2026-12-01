@@ -19,7 +19,7 @@ export function Skills() {
     <section id="skills" aria-labelledby="skills-title" className="py-28 md:py-36">
       <div className="wrap">
         <SectionHeader
-          index="04"
+          index="05"
           label="Skills aus dem Studium"
           titleId="skills-title"
           title={['Sprachen,', 'die ich spreche.']}
