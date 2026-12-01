@@ -26,14 +26,14 @@ export function Training() {
           lead="Zwei Jahre Kauffrau für Büromanagement haben mir mehr mitgegeben als Office-Kenntnisse: Ich verstehe die Menschen und Prozesse, für die Software gebaut wird."
         />
 
-        <dl className="grid gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+        <dl className="grid gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-3">
           {trainingFacts.map((fact) => (
             <Fact key={fact.label} fact={fact} />
           ))}
         </dl>
 
         <h3 className="eyebrow mt-20">Microsoft Office im Berufsalltag</h3>
-        <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           {officeTools.map((tool, i) => (
             <OfficeCard key={tool.name} tool={tool} index={i} />
           ))}

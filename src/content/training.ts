@@ -1,10 +1,10 @@
 import excelLogo from '../assets/icons/excel.svg'
 import outlookLogo from '../assets/icons/outlook.svg'
 import powerpointLogo from '../assets/icons/powerpoint.svg'
+import teamsLogo from '../assets/icons/teams.svg'
 import wordLogo from '../assets/icons/word.svg'
 
-// Facts from the HWK exam certificate, the training reference and the
-// KMK language certificate. Only results, no personal identifiers.
+// Facts from the HWK exam certificate. Only results, no personal identifiers.
 
 export interface TrainingFact {
   value: number
@@ -18,7 +18,6 @@ export interface TrainingFact {
 export const trainingFacts: TrainingFact[] = [
   { value: 92.06, decimals: 2, suffix: '/ 100', label: 'Punkte in der Abschlussprüfung, Note „sehr gut“' },
   { value: 23.33, decimals: 2, suffix: '/ 25', label: 'Punkte in „Informationstechnisches Büromanagement“' },
-  { value: 92, suffix: '/ 100', label: 'Punkte im KMK-Zertifikat Englisch (Niveau B1)' },
   { value: 1, suffix: 'Jahr', label: 'früher fertig – Ausbildung wegen sehr guter Leistungen verkürzt' },
 ]
 
@@ -51,6 +50,12 @@ export const officeTools: OfficeTool[] = [
     inIT: 'Ergebnisse im Sprint-Review oder vor Kundinnen und Kunden klar und kurz vorstellen.',
   },
   {
+    name: 'Teams',
+    logo: teamsLogo,
+    inTraining: 'Besprechungen, Chats und gemeinsame Dateien im Team genutzt.',
+    inIT: 'Remote-Meetings, Pair-Programming per Bildschirmfreigabe und schnelle Abstimmung im verteilten Team.',
+  },
+  {
     name: 'Outlook',
     logo: outlookLogo,
     inTraining: 'Betriebliche Kommunikation, Termine und Kundenanfragen organisiert.',
@@ -76,13 +81,5 @@ export const bridges: Bridge[] = [
   {
     training: 'Dokumente pflegen und archivieren',
     it: 'Ordnung und Nachvollziehbarkeit, wie bei Versionskontrolle und Ticket-Systemen.',
-  },
-  {
-    training: 'Englisch für Büroberufe (KMK B1)',
-    it: 'Englische Dokumentation, Fachliteratur und internationale Teams sind kein Hindernis.',
-  },
-  {
-    training: 'Herausfordernde Aufgaben übernehmen, schnell einarbeiten',
-    it: 'Neue Frameworks und Codebasen lerne ich zügig – so steht es auch im Ausbildungszeugnis.',
   },
 ]
